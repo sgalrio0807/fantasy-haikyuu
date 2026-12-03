@@ -26,12 +26,15 @@
 | GET | /api/personajes | Lista todos los personajes | Devuelve: 200 + lista | HU-04, RN-05 |
 | GET | /api/personajes/:id | Muestra un personaje | Devuelve: 200 o 404 | HU-05, RN-05 |
 
-### Equipos Fantasy
+### Equipos Fantasy (Implementado)
 | Método | Ruta | Qué hace | Recibe / Devuelve | HU / RN |
 | :--- | :--- | :--- | :--- | :--- |
-| POST | /api/equipos | Crea un equipo Fantasy | Recibe: nombre, id_liga, jugadores, entrenador. Devuelve: 201 o 400 | HU-06, RN-01, RN-04, RN-05 |
-| GET | /api/equipos/:id | Consulta un equipo y su plantilla | Devuelve: 200, 403 o 404 | HU-07, RN-04 |
-| PUT | /api/equipos/:id/alineacion | Guarda los titulares de la jornada | Recibe: jornada, alineacion. Devuelve: 200 o 400 | HU-06, HU-07, RN-04 |
+| GET | /api/equipos | Lista todos los equipos Fantasy registrados | Devuelve: 200 OK + lista JSON | HU-07, RN-04 |
+| GET | /api/equipos/:id | Consulta un equipo Fantasy por su ID | Devuelve: 200 OK + objeto JSON o 404 Not Found | HU-07, RN-04 |
+| POST | /api/equipos | Crea un equipo Fantasy asociado a usuario y liga | Recibe: nombre, presupuesto, puntos, idUsuario, idLiga. Devuelve: 201 Created, 400 Bad Request o 409 Conflict | HU-06, RN-01, RN-04 |
+| PUT | /api/equipos/:id | Modifica nombre, presupuesto o puntos de un equipo | Recibe: nombre, presupuesto, puntos. Devuelve: 200 OK, 400 Bad Request o 404 Not Found | HU-06, HU-07, RN-04 |
+| DELETE | /api/equipos/:id | Elimina un equipo Fantasy existente | Devuelve: 200 OK + mensaje JSON o 404 Not Found | HU-06, RN-04 |
+| PUT | /api/equipos/:id/alineacion | Guarda los titulares de la jornada *(planificado)* | Recibe: jornada, alineacion. Devuelve: 200 o 400 | HU-06, HU-07, RN-04 |
 
 ### Ligas y partidos
 | Método | Ruta | Qué hace | Recibe / Devuelve | HU / RN |
@@ -48,17 +51,19 @@
 ```json
 // Petición
 {
-  "nombre": "Karasuno Team",
-  "id_liga": 3,
-  "id_entrenador": 12,
-  "jugadores": [1, 2, 4, 5, 7, 8]
+  "nombre": "Karasuno Prueba",
+  "presupuesto": 5000000.00,
+  "puntos": 0,
+  "idUsuario": 2,
+  "idLiga": 2
 }
 
-// Respuesta (201)
+// Respuesta (201 Created)
 {
-  "ok": true,
-  "id_equipo": 15,
-  "nombre": "Karasuno Team",
-  "presupuesto_restante": 15.5,
-  "puntos": 0
+  "idEquipo": 10,
+  "nombre": "Karasuno Prueba",
+  "presupuesto": 5000000.00,
+  "puntos": 0,
+  "idUsuario": 2,
+  "idLiga": 2
 }
