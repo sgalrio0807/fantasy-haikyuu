@@ -1,0 +1,305 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "FantasyHaikyuu",
+    "collectionId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+    "dateExported": "2026-12-04T14:37:49.520Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "Equipos",
+            "containerId": "",
+            "created": "2026-12-04T13:18:27.769Z",
+            "sortNum": 10000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "d4533070-32a5-4a04-9fba-1b06aba24549",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "GET Listar equipos",
+            "url": "{{baseUrl}}/api/equipos",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-04T13:23:35.335Z",
+            "modified": "2026-12-04T13:23:35.335Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.",
+                    "action": "istype",
+                    "value": "array"
+                }
+            ]
+        },
+        {
+            "_id": "4c49ff53-f2bd-4648-a6dd-a7ae758b9d63",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "GET Equipo por id",
+            "url": "{{baseUrl}}/api/equipos/1",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-04T14:00:13.060Z",
+            "modified": "2026-12-04T14:00:13.060Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.idEquipo",
+                    "action": "equal",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "_id": "1e0b64f6-18d2-4906-b5c0-c39c1fc550f6",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "GET Equipo inexistente (404)",
+            "url": "{{baseUrl}}/api/equipos/999",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-04T14:01:21.603Z",
+            "modified": "2026-12-04T14:01:21.603Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.mensaje",
+                    "action": "contains",
+                    "value": "No existe"
+                }
+            ]
+        },
+        {
+            "_id": "1b9c2be4-d484-4695-b40c-801e3ae481fa",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "POST Crear equipo",
+            "url": "{{baseUrl}}/api/equipos",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-04T14:02:36.856Z",
+            "modified": "2026-12-04T14:02:36.856Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"nombre\": \"Nekoma Test\",",
+                    "  \"presupuesto\": 8000000.00,",
+                    "  \"puntos\": 0,",
+                    "  \"idUsuario\": 3,",
+                    "  \"idLiga\": 2",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.nombre",
+                    "action": "equal",
+                    "value": "Nekoma Test"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.idEquipo",
+                    "action": "setto",
+                    "value": "{{equipoId}}"
+                }
+            ]
+        },
+        {
+            "_id": "dcee8c27-4f13-423c-aa09-6eb6faff0c08",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "POST Error validación nombre vacío (400)",
+            "url": "{{baseUrl}}/api/equipos",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-04T14:07:20.447Z",
+            "modified": "2026-12-04T14:07:20.447Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"nombre\": \"\",\r",
+                    "  \"presupuesto\": 5000000.00,\r",
+                    "  \"puntos\": 0,\r",
+                    "  \"idUsuario\": 1,\r",
+                    "  \"idLiga\": 1\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.mensaje",
+                    "action": "contains",
+                    "value": "nombre"
+                }
+            ]
+        },
+        {
+            "_id": "94434a3f-4aae-428b-b9c3-b5ae8d5f62b1",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "POST Error negocio duplicado (409)",
+            "url": "{{baseUrl}}/api/equipos",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-04T14:10:28.733Z",
+            "modified": "2026-12-04T14:10:28.733Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"nombre\": \"Nekoma Duplicado\",\r",
+                    "  \"presupuesto\": 8000000.00,\r",
+                    "  \"puntos\": 0,\r",
+                    "  \"idUsuario\": 3,\r",
+                    "  \"idLiga\": 2\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.mensaje",
+                    "action": "contains",
+                    "value": "equipo"
+                }
+            ]
+        },
+        {
+            "_id": "35c3d1de-2682-4c0e-af42-b971f7869f95",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "PUT Actualizar equipo",
+            "url": "{{baseUrl}}/api/equipos/{{equipoId}}",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2026-12-04T14:11:25.345Z",
+            "modified": "2026-12-04T14:11:25.345Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"nombre\": \"Nekoma Editado\",\r",
+                    "  \"presupuesto\": 9500000.00,\r",
+                    "  \"puntos\": 120,\r",
+                    "  \"idUsuario\": 3,\r",
+                    "  \"idLiga\": 2\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.nombre",
+                    "action": "equal",
+                    "value": "Nekoma Editado"
+                }
+            ]
+        },
+        {
+            "_id": "d85634b9-60c2-4ea0-b5d3-c612a7700177",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "DELETE Eliminar equipo",
+            "url": "{{baseUrl}}/api/equipos/{{equipoId}}",
+            "method": "DELETE",
+            "sortNum": 120000,
+            "created": "2026-12-04T14:12:34.603Z",
+            "modified": "2026-12-04T14:12:34.603Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "d5b6d80e-66de-41a8-bc38-da61c5a9cce0",
+            "colId": "f5af44ec-4137-48a2-af2d-4d78c85d05c9",
+            "containerId": "65a2ee84-a2ab-435b-8a0e-4ebb90394083",
+            "name": "DELETE Equipo inexistente (404)",
+            "url": "{{baseUrl}}/api/equipos/999",
+            "method": "DELETE",
+            "sortNum": 130000,
+            "created": "2026-12-04T14:13:12.401Z",
+            "modified": "2026-12-04T14:13:12.401Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.mensaje",
+                    "action": "contains",
+                    "value": "No existe"
+                }
+            ]
+        }
+    ],
+    "ref": "9mvUBTB_h2nOCmWBv7hJ7ty3eAxVQcVyGDMkY_YgIY2miM9rzj9gg6eNMC3C25SsHRE_pj7N6lj5goRWrGDMew"
+}

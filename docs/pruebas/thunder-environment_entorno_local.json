@@ -1,0 +1,18 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "entorno_local",
+    "environmentId": "59d4f5dc-e039-46b9-a2df-db2fb92667a6",
+    "dateExported": "2026-12-04T14:38:15.612Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseUrl",
+            "value": "http://localhost:8080"
+        },
+        {
+            "name": "equipoId",
+            "value": "16"
+        }
+    ],
+    "ref": "xHM2O9IyypkEZzcF22Aw42yJxFv8-g6Y7syl5xSTHHczQ0ERqWF_5-DNr81EUSvE"
+}

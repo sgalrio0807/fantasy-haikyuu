@@ -31,16 +31,8 @@ public class EquipoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> obtener(@PathVariable Integer id) {
-        ResponseEntity<?> respuesta;
-        Equipo equipo = equipoService.obtenerPorId(id);
-        if (equipo != null) {
-            respuesta = ResponseEntity.ok(equipo);
-        } else {
-            respuesta = ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Equipo no encontrado"));
-        }
-        return respuesta;
+    public ResponseEntity<Equipo> obtener(@PathVariable Integer id) {
+        return ResponseEntity.ok(equipoService.obtenerPorId(id));
     }
 
     @PostMapping
@@ -50,28 +42,12 @@ public class EquipoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Integer id, @RequestBody Equipo equipo) {
-        ResponseEntity<?> respuesta;
-        Equipo actualizado = equipoService.actualizar(id, equipo);
-        if (actualizado != null) {
-            respuesta = ResponseEntity.ok(actualizado);
-        } else {
-            respuesta = ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Equipo no encontrado"));
-        }
-        return respuesta;
+    public ResponseEntity<Equipo> actualizar(@PathVariable Integer id, @RequestBody Equipo equipo) {
+        return ResponseEntity.ok(equipoService.actualizar(id, equipo));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> borrar(@PathVariable Integer id) {
-        ResponseEntity<?> respuesta;
-        boolean eliminado = equipoService.borrar(id);
-        if (eliminado) {
-            respuesta = ResponseEntity.ok(Map.of("mensaje", "Equipo eliminado correctamente"));
-        } else {
-            respuesta = ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Equipo no encontrado"));
-        }
-        return respuesta;
+public ResponseEntity<?> borrar(@PathVariable Integer id) {        equipoService.borrar(id);
+        return ResponseEntity.ok(Map.of("mensaje", "Equipo eliminado correctamente"));
     }
 }
