@@ -31,3 +31,7 @@ target/
 *.war
 .mvn/
 local.env
+# Compilación Java / Maven (Spring Boot)
+target/
+*.jar
+*.class
