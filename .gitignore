@@ -23,3 +23,11 @@ yarn-error.log*
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Java / Maven / Spring Boot
+target/
+*.class
+*.jar
+*.war
+.mvn/
+local.env
