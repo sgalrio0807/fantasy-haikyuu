@@ -1,4 +1,5 @@
 ### 3. `README.md`
+```markdown
 # fantasy-haikyuu
 
 Aplicación web de tipo Fantasy Sports ambientada en el universo del anime Haikyuu!!

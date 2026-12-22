@@ -24,6 +24,13 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# Java / Maven / Spring Boot
+target/
+*.class
+*.jar
+*.war
+.mvn/
+local.env
 # Compilación Java / Maven (Spring Boot)
 target/
 *.jar
